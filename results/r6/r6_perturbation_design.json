@@ -1,0 +1,76 @@
+{
+  "design_status": "LOCKED_IN_PROTOCOL_NOT_APPLIED",
+  "generation_rule": "model_independent; same perturbed inputs for all three models within a protocol",
+  "application_partition": "test_only_at_eval_time",
+  "development_partition": "validation_if_design_tweaks_needed",
+  "forbidden_on_final_test": ["design_changes", "severity_tuning"],
+  "combo_attacks_required": false,
+  "methods": {
+    "turkish_diacritic_simplification": {
+      "description": "Map Turkish diacritics to ASCII-fold counterparts where defined; leave unmapped codepoints unchanged.",
+      "mapping_examples": {"ç": "c", "Ç": "C", "ğ": "g", "Ğ": "G", "ı": "i", "İ": "I", "ö": "o", "Ö": "O", "ş": "s", "Ş": "S", "ü": "u", "Ü": "U"},
+      "severities": {
+        "low": {"unit": "fraction_of_eligible_diacritic_chars", "rate": 0.15, "positions": "random_eligible"},
+        "medium": {"unit": "fraction_of_eligible_diacritic_chars", "rate": 0.40, "positions": "random_eligible"},
+        "high": {"unit": "fraction_of_eligible_diacritic_chars", "rate": 0.80, "positions": "random_eligible"}
+      },
+      "label_meaning_guard": "Do not alter digits-only tokens; skip if text has zero eligible diacritics (count as unchanged).",
+      "unicode": "Operate on NFC; do not assume invertible restore.",
+      "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+    },
+    "case_change": {
+      "description": "Apply Unicode case folding / title / upper / lower transforms to selected alphabetic tokens.",
+      "severities": {
+        "low": {"unit": "fraction_of_alpha_tokens", "rate": 0.10, "mode": "lower"},
+        "medium": {"unit": "fraction_of_alpha_tokens", "rate": 0.35, "mode": "swap_or_upper"},
+        "high": {"unit": "fraction_of_alpha_tokens", "rate": 0.70, "mode": "random_lower_upper"}
+      },
+      "label_meaning_guard": "Preserve standalone single-char tokens that are not letters; no language detection required.",
+      "unicode": "str.casefold / upper with Turkish İ/i explicit table where needed.",
+      "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+    },
+    "whitespace_perturbation": {
+      "description": "Insert/delete/duplicate ASCII spaces and newlines inside whitespace runs; do not break into empty string.",
+      "severities": {
+        "low": {"unit": "edits_per_100_chars", "rate": 0.5, "ops": ["duplicate_space"]},
+        "medium": {"unit": "edits_per_100_chars", "rate": 1.5, "ops": ["duplicate_space", "insert_space", "newline_for_space"]},
+        "high": {"unit": "edits_per_100_chars", "rate": 3.0, "ops": ["duplicate_space", "insert_space", "newline_for_space", "delete_space_in_run"]}
+      },
+      "label_meaning_guard": "Never delete the last non-whitespace character; skip if no whitespace runs (unchanged).",
+      "unicode": "Only U+0020 and U+000A as inserted whitespace unless already present.",
+      "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+    },
+    "punctuation_perturbation": {
+      "description": "Duplicate, strip, or swap common punctuation . , ! ? ; : among existing punct positions.",
+      "severities": {
+        "low": {"unit": "fraction_of_punct_chars", "rate": 0.10, "ops": ["duplicate"]},
+        "medium": {"unit": "fraction_of_punct_chars", "rate": 0.30, "ops": ["duplicate", "delete"]},
+        "high": {"unit": "fraction_of_punct_chars", "rate": 0.60, "ops": ["duplicate", "delete", "swap_neighbor_punct"]}
+      },
+      "label_meaning_guard": "Do not invent URL-like punctuation sequences; skip if no punctuation (unchanged).",
+      "unicode": "Target punctuation class; leave letters/digits intact.",
+      "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+    },
+    "controlled_typos": {
+      "description": "Keyboard-adjacent substitute / delete / insert on alphabetic chars using a fixed TR-Q layout neighbor map.",
+      "severities": {
+        "low": {"unit": "edits_per_100_alpha_chars", "rate": 0.5, "ops": ["substitute"]},
+        "medium": {"unit": "edits_per_100_alpha_chars", "rate": 1.5, "ops": ["substitute", "delete"]},
+        "high": {"unit": "edits_per_100_alpha_chars", "rate": 3.0, "ops": ["substitute", "delete", "insert_neighbor"]}
+      },
+      "label_meaning_guard": "Max 1 edit per token for low/medium; reject edit if token would become empty; no edits on tokens length < 3 for delete.",
+      "unicode": "Neighbor map covers Turkish letters; unmapped chars skipped.",
+      "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+    }
+  },
+  "accounting_fields_required_at_runtime": [
+    "n_candidates",
+    "n_unchanged",
+    "n_changed",
+    "realized_edit_rate",
+    "severity",
+    "method_id",
+    "seed_material_fingerprint"
+  ],
+  "ambiguity_policy": "If an operation would be ambiguous or likely meaning-changing beyond the method definition, skip that edit and count toward unchanged/skipped_edits."
+}

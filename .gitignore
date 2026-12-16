@@ -1,0 +1,56 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+*.log
+
+data/raw/*
+!data/raw/.gitkeep
+
+# R6 local manifests contain record IDs — never publish
+experiments/r6/local/*
+!experiments/r6/local/.gitkeep
+
+# A2 smoke artifacts / HF cache (local only)
+experiments/a2/local/*
+!experiments/a2/local/.gitkeep
+.cache/
+hf_cache/
+*.safetensors
+
+# R7–R9 local checkpoints / vocabularies / predictions (never publish)
+experiments/r7_r9/local/*
+!experiments/r7_r9/local/.gitkeep
+
+models/
+checkpoints/
+*.pt
+*.pth
+*.joblib
+*.pkl
+
+# Record-level predictions / sensitive exports
+**/predictions_*.json
+**/record_level_*.json
+**/vocabulary*.json
+
+# R9 Colab transfer packages contain derived email texts — local only
+artifacts/R9_COLAB/*_staging/
+artifacts/R9_COLAB/R9_COLAB_NORMAL.zip
+artifacts/R9_COLAB/R9_COLAB_HELDOUT.zip
+artifacts/R9_COLAB/*.zip.tmp
+artifacts/R9_COLAB/export_summary.json
+artifacts/R9_COLAB/export_summary_FAILED.json
+artifacts/R9_COLAB/**/train.jsonl.gz
+artifacts/R9_COLAB/**/validation.jsonl.gz
+
+# Large review archives and private R12
+artifacts/*.zip
+results/r12_explainability/private/
+results/**/private/
+**/pred_cache/
+release_github_candidate/
+results/r16_github_preparation/_iso_*/

@@ -1,0 +1,13 @@
+model_id,protocol,pair,population,n,correct_to_correct,correct_to_wrong,wrong_to_correct,wrong_to_wrong,conservation_ok,normalization
+word_tfidf_logreg,normal,clean→case_change|high,full_locked_test,2743,2589,106,23,25,True,
+word_tfidf_logreg,normal,case_change|high→norm:turkish_lower,full_locked_test,2743,2586,26,101,30,True,turkish_lower
+word_tfidf_logreg,heldout,clean→case_change|high,full_locked_test,3568,3180,110,118,160,True,
+word_tfidf_logreg,heldout,case_change|high→norm:identity,full_locked_test,3568,3298,0,0,270,True,identity
+char_tfidf_linearsvc,normal,clean→case_change|high,full_locked_test,2743,2653,51,17,22,True,
+char_tfidf_linearsvc,normal,case_change|high→norm:collapse_whitespace,full_locked_test,2743,2670,0,2,71,True,collapse_whitespace
+char_tfidf_linearsvc,heldout,clean→case_change|high,full_locked_test,3568,3312,76,54,126,True,
+char_tfidf_linearsvc,heldout,case_change|high→norm:identity,full_locked_test,3568,3366,0,0,202,True,identity
+berturk,normal,clean→case_change|high,full_locked_test,2743,1634,1069,31,9,True,
+berturk,normal,case_change|high→norm:turkish_lower,full_locked_test,2743,1637,28,1066,12,True,turkish_lower
+berturk,heldout,clean→case_change|high,full_locked_test,3568,2029,1397,114,28,True,
+berturk,heldout,case_change|high→norm:turkish_lower,full_locked_test,3568,2036,107,1390,35,True,turkish_lower

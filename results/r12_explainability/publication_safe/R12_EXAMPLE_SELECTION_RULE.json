@@ -1,0 +1,51 @@
+{
+  "selection_rule": {
+    "seed": 42,
+    "targets": {
+      "berturk": 8,
+      "word_tfidf_logreg": 4,
+      "char_tfidf_linearsvc": 4
+    },
+    "prefer_tag_coverage": [
+      "false_positive",
+      "false_negative",
+      "clean_correct_to_perturbed_wrong",
+      "perturbed_wrong_to_normalized_correct",
+      "perturbed_correct_to_normalized_wrong",
+      "persistent_error",
+      "heldout_education_error",
+      "model_disagreement"
+    ],
+    "include_both_classes_where_possible": true,
+    "include_norm_benefit_and_harm": true,
+    "include_heldout_where_supported": true,
+    "no_favorable_only_selection": true,
+    "source": "private/R12_REPRESENTATIVE_EXAMPLES_EXTENDED.jsonl",
+    "note": "Deterministic quota fill: for each model, iterate prefer_tag_coverage, take up to 1 unused example per tag (stable sort by local_ref), then fill remaining slots by local_ref order favoring underrepresented y_true and protocol."
+  },
+  "n_selected": 16,
+  "by_model": {
+    "berturk": 8,
+    "word_tfidf_logreg": 4,
+    "char_tfidf_linearsvc": 4
+  },
+  "by_protocol": {
+    "heldout": 7,
+    "normal": 9
+  },
+  "by_tag": {
+    "false_positive": 3,
+    "false_negative": 3,
+    "clean_correct_to_perturbed_wrong": 3,
+    "perturbed_wrong_to_normalized_correct": 3,
+    "perturbed_correct_to_normalized_wrong": 1,
+    "persistent_error": 1,
+    "heldout_education_error": 1,
+    "model_disagreement": 1
+  },
+  "by_true_class": {
+    "legitimate": 11,
+    "phishing": 5
+  },
+  "extended_preserved_private_n": 59
+}

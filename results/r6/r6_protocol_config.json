@@ -1,0 +1,148 @@
+{
+  "stage": "R6",
+  "protocol_version": "1.0",
+  "split_seed": 42,
+  "input_policy": {
+    "id": "H4_SAFE",
+    "text_field": "email_without_url",
+    "metadata_as_features": false,
+    "raw_csv_immutable": true,
+    "similarity_groups": "original_union_h4_normalized_word0.70_char0.80"
+  },
+  "reference_counts": {
+    "raw_records": 18305,
+    "representatives": 18302,
+    "legitimate_reps": 7220,
+    "phishing_reps": 11082,
+    "combined_groups": 18270,
+    "education_total": 3568,
+    "remaining_total": 14734
+  },
+  "models": [
+    {
+      "id": "word_tfidf_logreg",
+      "name": "Word TF-IDF + Logistic Regression",
+      "vectorizer": "word_tfidf",
+      "fit_scope": "own_train_only",
+      "search_space": {
+        "word_ngram_range": [[1, 1], [1, 2]],
+        "min_df": [2, 5],
+        "max_features": [50000, 100000],
+        "C": [0.25, 1.0, 4.0],
+        "class_weight": [null, "balanced"]
+      }
+    },
+    {
+      "id": "char_tfidf_linearsvc",
+      "name": "Character TF-IDF + Linear SVM",
+      "vectorizer": "char_tfidf",
+      "fit_scope": "own_train_only",
+      "search_space": {
+        "char_ngram_range": [[3, 5], [2, 4]],
+        "min_df": [2, 5],
+        "max_features": [80000, 150000],
+        "C": [0.25, 1.0, 4.0],
+        "class_weight": [null, "balanced"]
+      }
+    },
+    {
+      "id": "berturk",
+      "name": "BERTurk",
+      "checkpoint_candidate": "dbmdz/bert-base-turkish-cased",
+      "hardware_profile": {
+        "cpu": "Intel i7-1255U",
+        "ram_gb": 15.69,
+        "gpu": "NVIDIA MX550 2GB"
+      },
+      "search_space": {
+        "learning_rate": [2e-5, 3e-5],
+        "max_seq_length": [128, 256],
+        "train_batch_size": [4, 8],
+        "gradient_accumulation_steps": [2, 4],
+        "max_epochs": 3,
+        "early_stopping_patience": 1,
+        "early_stopping_metric": "validation_macro_f1"
+      },
+      "constraints": [
+        "Do not combine max_seq_length=256 with batch_size=8 without accumulation-only effective sizing",
+        "Effective batch size = batch * accumulation <= 16",
+        "No model download in R6"
+      ]
+    }
+  ],
+  "model_selection": {
+    "primary_metric": "validation_macro_f1",
+    "tie_breakers": [
+      "phishing_class_f1",
+      "lower_complexity",
+      "smaller_C_or_lr"
+    ],
+    "independent_per_protocol": true
+  },
+  "splits": {
+    "normal": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "education_held_out": {
+      "test": "all_Education_representatives",
+      "remaining_train": 0.8,
+      "remaining_validation": 0.2
+    }
+  },
+  "perturbations_in_scope": [
+    "turkish_diacritic_simplification",
+    "case_change",
+    "whitespace_perturbation",
+    "punctuation_perturbation",
+    "controlled_typos"
+  ],
+  "perturbations_out_of_scope": [
+    "token_shuffle",
+    "paraphrase",
+    "url_injection",
+    "sector_style_shift"
+  ],
+  "test_time_normalization": {
+    "separate_condition": true,
+    "select_on": "validation",
+    "no_model_retrain": true,
+    "compare": ["clean", "perturbed", "perturbed_plus_normalization"],
+    "do_not_assume_lossless_turkish_restore": true
+  },
+  "metrics": {
+    "primary": "macro_f1",
+    "support": [
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "confusion_matrix",
+      "support",
+      "accuracy"
+    ],
+    "positive_class": "phishing",
+    "confusion_matrix_label_order": ["legitimate", "phishing"],
+    "fp_definition": "legitimate_predicted_phishing",
+    "fn_definition": "phishing_predicted_legitimate",
+    "robustness_drop_unit": "percentage_points_macro_f1"
+  },
+  "locks": {
+    "protocol_lock": "A",
+    "final_evaluation_lock": "B_before_final_test_scores"
+  },
+  "stage_gates": {
+    "R7_R9": "train_validation_only_no_final_test_scores",
+    "lock_B": "required_before_R10",
+    "R10_R13": "after_lock_B"
+  },
+  "no_go_in_R6": [
+    "model_training",
+    "package_install",
+    "model_download",
+    "final_test_scores",
+    "git_commit",
+    "R7_start",
+    "A2_final_PASS_declaration"
+  ]
+}

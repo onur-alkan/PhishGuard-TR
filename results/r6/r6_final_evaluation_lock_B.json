@@ -1,0 +1,505 @@
+{
+  "status": "LOCKED",
+  "lock_id": "R6_FINAL_EVALUATION_LOCK_B",
+  "schema": "lock_b_corrected_v2",
+  "validation_stage_status": "COMPLETED_CORRECTED_V2",
+  "selected_hyperparameters": {
+    "word_tfidf_logreg_normal": {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 5,
+      "max_features": 50000,
+      "C": 4.0,
+      "class_weight": "balanced"
+    },
+    "word_tfidf_logreg_heldout": {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 5,
+      "max_features": 50000,
+      "C": 4.0,
+      "class_weight": "balanced"
+    },
+    "char_tfidf_linearsvc_normal": {
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "max_features": 150000,
+      "C": 1.0,
+      "class_weight": null
+    },
+    "char_tfidf_linearsvc_heldout": {
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 5,
+      "max_features": 80000,
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    "berturk_normal": {
+      "learning_rate": 3e-05,
+      "max_seq_length": 128,
+      "physical_batch_size": 8,
+      "gradient_accumulation_steps": 1,
+      "effective_batch_size": 8,
+      "mixed_precision": true,
+      "max_epochs": 3,
+      "early_stopping_patience": 1,
+      "early_stopping_rule": "epochs_no_improve >= patience"
+    },
+    "berturk_heldout": {
+      "learning_rate": 3e-05,
+      "max_seq_length": 128,
+      "physical_batch_size": 8,
+      "gradient_accumulation_steps": 1,
+      "effective_batch_size": 8,
+      "mixed_precision": true,
+      "max_epochs": 3,
+      "early_stopping_patience": 1,
+      "early_stopping_rule": "epochs_no_improve >= patience"
+    }
+  },
+  "checkpoint_fingerprints": {
+    "word_tfidf_logreg_normal": "669c2bbe3b7fcbd31a75c982f89783603a32f9a8f406534117893ad010a9c6a1",
+    "word_tfidf_logreg_heldout": "2916eb962e02eaf4be0d543630ec263e76e762797ac9815a2509e1b551f7bdc7",
+    "char_tfidf_linearsvc_normal": "4f51216abeab14904a3801c9f8de26f67b2bfb3714f6dfd6f20a162261da87c3",
+    "char_tfidf_linearsvc_heldout": "de24121fdb2fbeb62178594541d532ad2652b60e1b1482272b4949895a1d4f82",
+    "berturk_normal": "bc667c8ae425172f66ba2c888da8a0b33fc45a9449876399a45eb84151f62d26",
+    "berturk_heldout": "d0e5685c3e38ddc8cec53a34fa35ddfe77000d47b5af00ccda4e8b92d9d78a4a"
+  },
+  "validation_selection_evidence": {
+    "word_tfidf_logreg_normal": {
+      "macro_f1": 0.986673945087669,
+      "n": 2746,
+      "confusion_matrix": [
+        [
+          1069,
+          15
+        ],
+        [
+          20,
+          1642
+        ]
+      ],
+      "selection_report_sha256": "1be7081afaef74767df47dad765d640ad24b5b1d18e65afd96461f73f67d8d85"
+    },
+    "word_tfidf_logreg_heldout": {
+      "macro_f1": 0.982605382663886,
+      "n": 2949,
+      "confusion_matrix": [
+        [
+          1138,
+          18
+        ],
+        [
+          31,
+          1762
+        ]
+      ],
+      "selection_report_sha256": "9ada9cb03031dbb2de82f6cf31b2388d01d593258762197e85bba61dda18e936"
+    },
+    "char_tfidf_linearsvc_normal": {
+      "macro_f1": 0.9874433869516146,
+      "n": 2746,
+      "confusion_matrix": [
+        [
+          1072,
+          12
+        ],
+        [
+          21,
+          1641
+        ]
+      ],
+      "selection_report_sha256": "b87b0ad7416ecbdbbc2d485d8b49959fc71cce522cd59346df1ad5977d633114"
+    },
+    "char_tfidf_linearsvc_heldout": {
+      "macro_f1": 0.9850925657569767,
+      "n": 2949,
+      "confusion_matrix": [
+        [
+          1142,
+          14
+        ],
+        [
+          28,
+          1765
+        ]
+      ],
+      "selection_report_sha256": "c9c4c3bf5e8d7c83778fd0fdfbd5df0362b69dbb8498cd79795372604357f777"
+    },
+    "berturk_normal": {
+      "macro_f1": 0.9863253670693326,
+      "n": 2746,
+      "confusion_matrix": [
+        [
+          1076,
+          8
+        ],
+        [
+          28,
+          1634
+        ]
+      ],
+      "selection_report_sha256": "f5e918551cc387fee9a33c7ef1d388ae25afe117482a28a0b69b61d28b72cf26"
+    },
+    "berturk_heldout": {
+      "macro_f1": 0.9858151457110177,
+      "n": 2949,
+      "confusion_matrix": [
+        [
+          1146,
+          10
+        ],
+        [
+          30,
+          1763
+        ]
+      ],
+      "selection_report_sha256": "22efb969e6f5dc6d077e34a1aae031e815a179059761cd5680fe5e1af0d34922"
+    }
+  },
+  "normalization_policy": {
+    "sha256": "ef37bf18e270c001ffaabcfb59bb8b337ec20c17545fd5bc62ff66618ee18678",
+    "content": {
+      "input_policy": {
+        "id": "H4_SAFE",
+        "text_field": "email_without_url",
+        "metadata_as_features": false,
+        "raw_csv_immutable": true,
+        "similarity_groups": "original_union_h4_normalized_word0.70_char0.80"
+      },
+      "split_seed": 42,
+      "models": [
+        {
+          "id": "word_tfidf_logreg",
+          "name": "Word TF-IDF + Logistic Regression",
+          "vectorizer": "word_tfidf",
+          "fit_scope": "own_train_only",
+          "search_space": {
+            "word_ngram_range": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "min_df": [
+              2,
+              5
+            ],
+            "max_features": [
+              50000,
+              100000
+            ],
+            "C": [
+              0.25,
+              1.0,
+              4.0
+            ],
+            "class_weight": [
+              null,
+              "balanced"
+            ]
+          }
+        },
+        {
+          "id": "char_tfidf_linearsvc",
+          "name": "Character TF-IDF + Linear SVM",
+          "vectorizer": "char_tfidf",
+          "fit_scope": "own_train_only",
+          "search_space": {
+            "char_ngram_range": [
+              [
+                3,
+                5
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "min_df": [
+              2,
+              5
+            ],
+            "max_features": [
+              80000,
+              150000
+            ],
+            "C": [
+              0.25,
+              1.0,
+              4.0
+            ],
+            "class_weight": [
+              null,
+              "balanced"
+            ]
+          }
+        },
+        {
+          "id": "berturk",
+          "name": "BERTurk",
+          "checkpoint_candidate": "dbmdz/bert-base-turkish-cased",
+          "hardware_profile": {
+            "cpu": "Intel i7-1255U",
+            "ram_gb": 15.69,
+            "gpu": "NVIDIA MX550 2GB"
+          },
+          "search_space": {
+            "learning_rate": [
+              2e-05,
+              3e-05
+            ],
+            "max_seq_length": [
+              128,
+              256
+            ],
+            "train_batch_size": [
+              4,
+              8
+            ],
+            "gradient_accumulation_steps": [
+              2,
+              4
+            ],
+            "max_epochs": 3,
+            "early_stopping_patience": 1,
+            "early_stopping_metric": "validation_macro_f1"
+          },
+          "constraints": [
+            "Do not combine max_seq_length=256 with batch_size=8 without accumulation-only effective sizing",
+            "Effective batch size = batch * accumulation <= 16",
+            "No model download in R6"
+          ]
+        }
+      ]
+    }
+  },
+  "perturbation_severity_config": {
+    "sha256": "2bf94a345b2ad8cdf9765ce5a1920ea7c3b4e037b852ae87da04d3c3c1b98f70",
+    "content": {
+      "methods": {
+        "turkish_diacritic_simplification": {
+          "description": "Map Turkish diacritics to ASCII-fold counterparts where defined; leave unmapped codepoints unchanged.",
+          "mapping_examples": {
+            "ç": "c",
+            "Ç": "C",
+            "ğ": "g",
+            "Ğ": "G",
+            "ı": "i",
+            "İ": "I",
+            "ö": "o",
+            "Ö": "O",
+            "ş": "s",
+            "Ş": "S",
+            "ü": "u",
+            "Ü": "U"
+          },
+          "severities": {
+            "low": {
+              "unit": "fraction_of_eligible_diacritic_chars",
+              "rate": 0.15,
+              "positions": "random_eligible"
+            },
+            "medium": {
+              "unit": "fraction_of_eligible_diacritic_chars",
+              "rate": 0.4,
+              "positions": "random_eligible"
+            },
+            "high": {
+              "unit": "fraction_of_eligible_diacritic_chars",
+              "rate": 0.8,
+              "positions": "random_eligible"
+            }
+          },
+          "label_meaning_guard": "Do not alter digits-only tokens; skip if text has zero eligible diacritics (count as unchanged).",
+          "unicode": "Operate on NFC; do not assume invertible restore.",
+          "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+        },
+        "case_change": {
+          "description": "Apply Unicode case folding / title / upper / lower transforms to selected alphabetic tokens.",
+          "severities": {
+            "low": {
+              "unit": "fraction_of_alpha_tokens",
+              "rate": 0.1,
+              "mode": "lower"
+            },
+            "medium": {
+              "unit": "fraction_of_alpha_tokens",
+              "rate": 0.35,
+              "mode": "swap_or_upper"
+            },
+            "high": {
+              "unit": "fraction_of_alpha_tokens",
+              "rate": 0.7,
+              "mode": "random_lower_upper"
+            }
+          },
+          "label_meaning_guard": "Preserve standalone single-char tokens that are not letters; no language detection required.",
+          "unicode": "str.casefold / upper with Turkish İ/i explicit table where needed.",
+          "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+        },
+        "whitespace_perturbation": {
+          "description": "Insert/delete/duplicate ASCII spaces and newlines inside whitespace runs; do not break into empty string.",
+          "severities": {
+            "low": {
+              "unit": "edits_per_100_chars",
+              "rate": 0.5,
+              "ops": [
+                "duplicate_space"
+              ]
+            },
+            "medium": {
+              "unit": "edits_per_100_chars",
+              "rate": 1.5,
+              "ops": [
+                "duplicate_space",
+                "insert_space",
+                "newline_for_space"
+              ]
+            },
+            "high": {
+              "unit": "edits_per_100_chars",
+              "rate": 3.0,
+              "ops": [
+                "duplicate_space",
+                "insert_space",
+                "newline_for_space",
+                "delete_space_in_run"
+              ]
+            }
+          },
+          "label_meaning_guard": "Never delete the last non-whitespace character; skip if no whitespace runs (unchanged).",
+          "unicode": "Only U+0020 and U+000A as inserted whitespace unless already present.",
+          "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+        },
+        "punctuation_perturbation": {
+          "description": "Duplicate, strip, or swap common punctuation . , ! ? ; : among existing punct positions.",
+          "severities": {
+            "low": {
+              "unit": "fraction_of_punct_chars",
+              "rate": 0.1,
+              "ops": [
+                "duplicate"
+              ]
+            },
+            "medium": {
+              "unit": "fraction_of_punct_chars",
+              "rate": 0.3,
+              "ops": [
+                "duplicate",
+                "delete"
+              ]
+            },
+            "high": {
+              "unit": "fraction_of_punct_chars",
+              "rate": 0.6,
+              "ops": [
+                "duplicate",
+                "delete",
+                "swap_neighbor_punct"
+              ]
+            }
+          },
+          "label_meaning_guard": "Do not invent URL-like punctuation sequences; skip if no punctuation (unchanged).",
+          "unicode": "Target punctuation class; leave letters/digits intact.",
+          "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+        },
+        "controlled_typos": {
+          "description": "Keyboard-adjacent substitute / delete / insert on alphabetic chars using a fixed TR-Q layout neighbor map.",
+          "severities": {
+            "low": {
+              "unit": "edits_per_100_alpha_chars",
+              "rate": 0.5,
+              "ops": [
+                "substitute"
+              ]
+            },
+            "medium": {
+              "unit": "edits_per_100_alpha_chars",
+              "rate": 1.5,
+              "ops": [
+                "substitute",
+                "delete"
+              ]
+            },
+            "high": {
+              "unit": "edits_per_100_alpha_chars",
+              "rate": 3.0,
+              "ops": [
+                "substitute",
+                "delete",
+                "insert_neighbor"
+              ]
+            }
+          },
+          "label_meaning_guard": "Max 1 edit per token for low/medium; reject edit if token would become empty; no edits on tokens length < 3 for delete.",
+          "unicode": "Neighbor map covers Turkish letters; unmapped chars skipped.",
+          "seed_mechanism": "sha256(protocol|method|severity|record_id|global_seed)"
+        }
+      },
+      "design_status": "LOCKED_IN_PROTOCOL_NOT_APPLIED"
+    }
+  },
+  "lock_a_config_sha256": "ef37bf18e270c001ffaabcfb59bb8b337ec20c17545fd5bc62ff66618ee18678",
+  "lock_a_perturbation_design_sha256": "2bf94a345b2ad8cdf9765ce5a1920ea7c3b4e037b852ae87da04d3c3c1b98f70",
+  "corrected_validation_evidence_fingerprint": "61fc20f2f8e8665fdc20cae8144f3fa2e88b7f9abc0f57cb1cb298c99406abca",
+  "corrected_engine_source_sha256": "a48b58c5442e56212a075695c3ec83141f8192a74972fd5c603bc7577a323c4f",
+  "runtime_dependency_hashes": {
+    "final_test_guard_py": "745bc0fba29d736d56d8bf86e09ddfed447331c5f924c9d06d360b668ab1812a",
+    "a4_condition_integrity_py": "da0009c658ced248c1593180bca5520285774bb574adf5e6e4c219ee2ba529d6",
+    "test_time_normalization_py": "5d610b7134e7c96d039fc1b6ff2acf267b9247ce6017e9f2ca00077866e8edab",
+    "run_final_evaluation_corrected_v2_py": "80d9c54cce87208d2c6f5d0229d5e30672545569000dd797153b7ee849e3b539",
+    "a4_gate_remediation_py": "9752bf7f375a5b0e23b1a739aa8926ebcd9652cb7aa906f25867de70a1c40701",
+    "experiment_data_py": "c2953ff500cc5b3c4f608af11e2a3b3185e48d694acf087f2d585e8d8fda9a25",
+    "training_metrics_py": "988e966ee3380f8f722746864574ccce7e1fc56182fd8689b4477913d94c36c5",
+    "thermal_guard_py": "f8db8abd439fd434b048127ce352775197c9e0ad331f71e7faafecd2a56b75ee",
+    "run_r10_r11_validation_py": "96d479f29379a927a03c7a4b14bd4c547db80264dea168aed54abc3f2b046119"
+  },
+  "normalization_winners": {
+    "word_tfidf_logreg_normal": "turkish_lower",
+    "word_tfidf_logreg_heldout": "identity",
+    "char_tfidf_linearsvc_normal": "collapse_whitespace",
+    "char_tfidf_linearsvc_heldout": "identity",
+    "berturk_normal": "turkish_lower",
+    "berturk_heldout": "turkish_lower"
+  },
+  "partition_fingerprints": {
+    "normal_fp": "afb1572bacc07f1ab3549bc6c264baa2a23e7fdd55e1afbbb19dcce44df37249",
+    "heldout_fp": "288b4d672a9dc8ebeda72f736d70954b351ecfacb7f782a96d045bce4a37af4e"
+  },
+  "final_evaluation_plan_fingerprint": "4dd37b7d52782f70b72b46b37911c6ce68f3e52a5dbfdc50c8d20ac1fe48da27",
+  "final_condition_registry_fingerprint": "5716fee78a9ebbf3238c8410f19cb5619f047ba52f6854e3f606785443184e99",
+  "final_evaluation_tokenizer_artifacts": {
+    "tokenizer_config_fingerprint": "ec1545bab79eef277bf4c50ee9a4711cd375d4234052fe2c7d829eceffbf1179",
+    "tokenizer_artifact_fingerprint": "0f2038b2c9ce04d2612e967aebf0ee2c038e6e95a2eeb19738faa0b08384da97"
+  },
+  "independent_a4_approval_evidence": {
+    "status": "APPROVED",
+    "review_zip_sha256": "538594245a5ff91e8b7fffc7c7f08a3689598440c043508e6b4c875d1af6933a"
+  },
+  "final_test_authorization": {
+    "authorize_final_test": true,
+    "training_paths_remain_blocked": true
+  },
+  "final_evaluation_config": {
+    "engine_version": "corrected_candidate_v2",
+    "use_only_selected_normalization": true,
+    "repeat_full_candidate_search_on_final_test": false,
+    "final_test_scored": false,
+    "scope": "FINAL_TEST"
+  }
+}

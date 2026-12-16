@@ -1,0 +1,53 @@
+{
+  "stage": "R13_PHISHGUARD_TR_RESEARCH_EDITION_PREP",
+  "panel_implemented_in_this_step": false,
+  "grading_artifacts_in_this_step": false,
+  "inference_entrypoints": {
+    "classical_load": "src/run_r10_r11_validation.py::load_classic",
+    "classical_predict": "src/run_r10_r11_validation.py::predict_classic",
+    "berturk_load": "src/run_r10_r11_validation.py::load_berturk",
+    "berturk_predict": "src/run_r10_r11_validation.py::predict_berturk",
+    "h4_safe": "src/input_policy.py::apply_h4_safe",
+    "normalization": "src/test_time_normalization.py::apply_candidate / apply_to_texts",
+    "perturb_v2": "src/perturbation_engine_corrected_candidate.py::perturb_record_corrected",
+    "r12_local_contrib": "src/r12_explainability_core.py::local_linear_contributions"
+  },
+  "frozen_evidence_sources": {
+    "final_conditions": "results/final_evaluation_corrected_v2/conditions/",
+    "final_tables": "results/final_evaluation_corrected_v2/tables/",
+    "final_figures": "results/final_evaluation_corrected_v2/figures/",
+    "r12_aggregates": [
+      "results/r12_explainability/R12_ERROR_SUMMARY.csv",
+      "results/r12_explainability/R12_PAIRED_TRANSITIONS.csv",
+      "results/r12_explainability/R12_TOKENIZER_SUMMARY.csv",
+      "results/r12_explainability/R12_AGGREGATE_ERROR_VIEW.json"
+    ],
+    "publication_safe": "results/r12_explainability/publication_safe/"
+  },
+  "runtime_dependencies_installed": {
+    "torch": true,
+    "transformers": true,
+    "sklearn": true,
+    "joblib": true,
+    "streamlit": false,
+    "plotly": false,
+    "matplotlib": true,
+    "pandas": true
+  },
+  "resources": {
+    "disk_free_c_gib": 13.575763702392578,
+    "min_free_floor_gib": 8.0,
+    "berturk_checkpoint_approx_gib_each": 1.26,
+    "constraint_lazy_load_one_berturk_at_a_time": true,
+    "constraint_cpu_classical_preferred": true,
+    "constraint_no_external_upload": true,
+    "constraint_local_first_read_only_frozen_evidence": true
+  },
+  "deployment_constraints": [
+    "Separate live inference UI state from frozen final-test metrics",
+    "Do not store user emails by default",
+    "Do not present SVM margins as probabilities",
+    "No fake metrics; missing artifacts must fail honestly",
+    "Optional Streamlit not installed yet — install only if approved in separate env/requirements-demo"
+  ]
+}

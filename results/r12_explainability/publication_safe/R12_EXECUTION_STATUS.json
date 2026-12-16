@@ -1,0 +1,30 @@
+{
+  "status": "R12_TARGETED_CORRECTIONS_COMPLETE",
+  "human_review": "HUMAN_REVIEW_PENDING",
+  "post_hoc_only": true,
+  "elapsed_seconds": 137.81654460000573,
+  "disk_free_gib_before": 12.374763488769531,
+  "disk_free_gib_after": 12.367881774902344,
+  "representative_example_count": 16,
+  "classical_local_contribution_count": 27,
+  "metric_consistency_ok": true,
+  "n_population_conditions_reconstructed": 18,
+  "berturk_gpu_inference": false,
+  "review_zip": "artifacts/R12_EXPLAINABILITY_ERROR_ANALYSIS_REVIEW.zip",
+  "external_manifest": "artifacts/R12_EXPLAINABILITY_ERROR_ANALYSIS_REVIEW_MANIFEST.json",
+  "frozen_evidence_preserved": true,
+  "independent_external_approval_claimed": false,
+  "representative_examples_extended_private_count": 59,
+  "tokenizer_csv_repaired": true,
+  "archive_reference": {
+    "external_manifest": "artifacts/R12_TARGETED_CORRECTIONS_REVIEW_MANIFEST.json",
+    "note": "Consult external manifest for SHA256; not embedded here."
+  },
+  "unk_counting_corrected": true,
+  "representative_example_balance": {
+    "berturk": 8,
+    "word_tfidf_logreg": 4,
+    "char_tfidf_linearsvc": 4
+  },
+  "review_zip_path": "artifacts/R12_TARGETED_CORRECTIONS_REVIEW.zip"
+}

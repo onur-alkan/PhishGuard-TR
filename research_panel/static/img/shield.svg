@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PhishGuard TR">
+  <path fill="#1e3a5f" stroke="#2dd4bf" stroke-width="2"
+        d="M32 4 L54 12 V30 C54 46 42 56 32 60 C22 56 10 46 10 30 V12 Z"/>
+  <path fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"
+        d="M22 32 L29 39 L44 22"/>
+</svg>

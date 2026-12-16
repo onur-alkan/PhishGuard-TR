@@ -1,0 +1,280 @@
+{
+  "scope": "VALIDATION",
+  "final_test_used": false,
+  "engine_version": "corrected_candidate_v2",
+  "selection_rule": {
+    "scope": "VALIDATION",
+    "unit": "per_model_protocol",
+    "primary": "mean_macro_f1_over_15_perturbed_plus_norm_conditions",
+    "clean_guard_max_drop_pp": 1.0,
+    "tie_breakers": [
+      "higher_clean_macro_f1",
+      "prefer_identity",
+      "lexicographic_candidate_id"
+    ],
+    "labels_as_normalization_input": false,
+    "shared_policy_reporting": "mode_of_per_model_protocol_winners"
+  },
+  "per_model_protocol": [
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "normal",
+      "clean_macro_f1": {
+        "identity": 0.986673945087669,
+        "nfc": 0.986673945087669,
+        "collapse_whitespace": 0.986673945087669,
+        "turkish_ascii_fold": 0.7551965118380022,
+        "strip_edge_punct": 0.986673945087669,
+        "turkish_lower": 0.9851367227482642
+      },
+      "mean_perturbed_norm_macro_f1": {
+        "identity": 0.9691264003800348,
+        "nfc": 0.9691264003800348,
+        "collapse_whitespace": 0.9691264003800348,
+        "turkish_ascii_fold": 0.7518028760199448,
+        "strip_edge_punct": 0.9691264003800348,
+        "turkish_lower": 0.9696135068085188
+      },
+      "selection": {
+        "winner": "turkish_lower",
+        "eligible": [
+          "identity",
+          "nfc",
+          "collapse_whitespace",
+          "strip_edge_punct",
+          "turkish_lower"
+        ],
+        "rejected": [
+          {
+            "candidate_id": "turkish_ascii_fold",
+            "clean_drop_pp": 23.147743324966687,
+            "reason": "clean_guard"
+          }
+        ],
+        "sort_key_winner": {
+          "mean_perturbed_norm_macro_f1": 0.9696135068085188,
+          "clean_macro_f1": 0.9851367227482642
+        }
+      }
+    },
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "heldout",
+      "clean_macro_f1": {
+        "identity": 0.982605382663886,
+        "nfc": 0.982605382663886,
+        "collapse_whitespace": 0.982605382663886,
+        "turkish_ascii_fold": 0.7358338398852158,
+        "strip_edge_punct": 0.982605382663886,
+        "turkish_lower": 0.9804277808099697
+      },
+      "mean_perturbed_norm_macro_f1": {
+        "identity": 0.9672038520127733,
+        "nfc": 0.9672038520127733,
+        "collapse_whitespace": 0.9672038520127733,
+        "turkish_ascii_fold": 0.731646788297437,
+        "strip_edge_punct": 0.9672038520127733,
+        "turkish_lower": 0.9667647908776934
+      },
+      "selection": {
+        "winner": "identity",
+        "eligible": [
+          "identity",
+          "nfc",
+          "collapse_whitespace",
+          "strip_edge_punct",
+          "turkish_lower"
+        ],
+        "rejected": [
+          {
+            "candidate_id": "turkish_ascii_fold",
+            "clean_drop_pp": 24.677154277867018,
+            "reason": "clean_guard"
+          }
+        ],
+        "sort_key_winner": {
+          "mean_perturbed_norm_macro_f1": 0.9672038520127733,
+          "clean_macro_f1": 0.982605382663886
+        }
+      }
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "normal",
+      "clean_macro_f1": {
+        "identity": 0.9874433869516146,
+        "nfc": 0.9874433869516146,
+        "collapse_whitespace": 0.9870689846208395,
+        "turkish_ascii_fold": 0.8451957821064506,
+        "strip_edge_punct": 0.9866823801001974,
+        "turkish_lower": 0.9855294104595176
+      },
+      "mean_perturbed_norm_macro_f1": {
+        "identity": 0.9793011764455759,
+        "nfc": 0.9793011764455759,
+        "collapse_whitespace": 0.9794991470566238,
+        "turkish_ascii_fold": 0.8393885543819263,
+        "strip_edge_punct": 0.9791952966460405,
+        "turkish_lower": 0.9789466186178434
+      },
+      "selection": {
+        "winner": "collapse_whitespace",
+        "eligible": [
+          "identity",
+          "nfc",
+          "collapse_whitespace",
+          "strip_edge_punct",
+          "turkish_lower"
+        ],
+        "rejected": [
+          {
+            "candidate_id": "turkish_ascii_fold",
+            "clean_drop_pp": 14.224760484516397,
+            "reason": "clean_guard"
+          }
+        ],
+        "sort_key_winner": {
+          "mean_perturbed_norm_macro_f1": 0.9794991470566238,
+          "clean_macro_f1": 0.9870689846208395
+        }
+      }
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "heldout",
+      "clean_macro_f1": {
+        "identity": 0.9850925657569767,
+        "nfc": 0.9850925657569767,
+        "collapse_whitespace": 0.9850925657569767,
+        "turkish_ascii_fold": 0.8700783205215115,
+        "strip_edge_punct": 0.9847353358070836,
+        "turkish_lower": 0.9832951617158463
+      },
+      "mean_perturbed_norm_macro_f1": {
+        "identity": 0.9785750847599324,
+        "nfc": 0.9785750847599324,
+        "collapse_whitespace": 0.9784912882071498,
+        "turkish_ascii_fold": 0.8645988330030412,
+        "strip_edge_punct": 0.9783096204337284,
+        "turkish_lower": 0.9772757261187124
+      },
+      "selection": {
+        "winner": "identity",
+        "eligible": [
+          "identity",
+          "nfc",
+          "collapse_whitespace",
+          "strip_edge_punct",
+          "turkish_lower"
+        ],
+        "rejected": [
+          {
+            "candidate_id": "turkish_ascii_fold",
+            "clean_drop_pp": 11.501424523546522,
+            "reason": "clean_guard"
+          }
+        ],
+        "sort_key_winner": {
+          "mean_perturbed_norm_macro_f1": 0.9785750847599324,
+          "clean_macro_f1": 0.9850925657569767
+        }
+      }
+    },
+    {
+      "model_id": "berturk",
+      "protocol": "normal",
+      "clean_macro_f1": {
+        "identity": 0.9863253670693326,
+        "nfc": 0.9863253670693326,
+        "collapse_whitespace": 0.9863253670693326,
+        "turkish_ascii_fold": 0.8353271269201205,
+        "strip_edge_punct": 0.9855745410307455,
+        "turkish_lower": 0.9840363687098874
+      },
+      "mean_perturbed_norm_macro_f1": {
+        "identity": 0.9346589478979818,
+        "nfc": 0.9346589478979818,
+        "collapse_whitespace": 0.9346589478979818,
+        "turkish_ascii_fold": 0.7697581040028498,
+        "strip_edge_punct": 0.934324420105287,
+        "turkish_lower": 0.9751417312721408
+      },
+      "selection": {
+        "winner": "turkish_lower",
+        "eligible": [
+          "identity",
+          "nfc",
+          "collapse_whitespace",
+          "strip_edge_punct",
+          "turkish_lower"
+        ],
+        "rejected": [
+          {
+            "candidate_id": "turkish_ascii_fold",
+            "clean_drop_pp": 15.099824014921214,
+            "reason": "clean_guard"
+          }
+        ],
+        "sort_key_winner": {
+          "mean_perturbed_norm_macro_f1": 0.9751417312721408,
+          "clean_macro_f1": 0.9840363687098874
+        }
+      }
+    },
+    {
+      "model_id": "berturk",
+      "protocol": "heldout",
+      "clean_macro_f1": {
+        "identity": 0.9858151457110177,
+        "nfc": 0.9858151457110177,
+        "collapse_whitespace": 0.9858151457110177,
+        "turkish_ascii_fold": 0.8251854935436125,
+        "strip_edge_punct": 0.9847580504122492,
+        "turkish_lower": 0.9847261279728053
+      },
+      "mean_perturbed_norm_macro_f1": {
+        "identity": 0.9303658997734059,
+        "nfc": 0.9303658997734059,
+        "collapse_whitespace": 0.9303658997734059,
+        "turkish_ascii_fold": 0.7570014397705892,
+        "strip_edge_punct": 0.9300904976264165,
+        "turkish_lower": 0.9721557360897062
+      },
+      "selection": {
+        "winner": "turkish_lower",
+        "eligible": [
+          "identity",
+          "nfc",
+          "collapse_whitespace",
+          "strip_edge_punct",
+          "turkish_lower"
+        ],
+        "rejected": [
+          {
+            "candidate_id": "turkish_ascii_fold",
+            "clean_drop_pp": 16.062965216740523,
+            "reason": "clean_guard"
+          }
+        ],
+        "sort_key_winner": {
+          "mean_perturbed_norm_macro_f1": 0.9721557360897062,
+          "clean_macro_f1": 0.9847261279728053
+        }
+      }
+    }
+  ],
+  "shared_mode": [
+    [
+      "turkish_lower",
+      3
+    ],
+    [
+      "identity",
+      2
+    ],
+    [
+      "collapse_whitespace",
+      1
+    ]
+  ]
+}

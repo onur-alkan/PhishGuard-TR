@@ -1,0 +1,43 @@
+{
+  "status": "R12_TECHNICAL_CLOSEOUT_COMPLETE",
+  "AI_ASSISTED_CASE_REVIEW_COMPLETE": true,
+  "HUMAN_REVIEW_PENDING": true,
+  "PUBLICATION_REVIEW_PENDING": true,
+  "human_reviewed": false,
+  "public_release_approved": false,
+  "full_research_completion": false,
+  "technical_completion_distinct_from_human_validation": true,
+  "ai_review_counts": {
+    "TENTATIVE_SEMANTIC": 7,
+    "SUPPORTED_DESCRIPTIVE": 9
+  },
+  "ai_review_private_path": "results/r12_explainability/private/R12_AI_ASSISTED_CASE_REVIEW.jsonl",
+  "ai_review_summary_tr": "results/r12_explainability/private/R12_AI_ASSISTED_CASE_REVIEW_OZET_TR.md",
+  "x018_disagreement": {
+    "status": "VERIFIED_FROM_LOCKED_VECTORS",
+    "verified": true,
+    "omitted_from_public": false
+  },
+  "privacy_gate": {
+    "excerpts_in_publication_safe": false,
+    "pending_worksheets_in_publication_safe": false,
+    "publication_review": "PENDING",
+    "x035_masked_derived": true
+  },
+  "preservation_ok": true,
+  "archive_reference": {
+    "external_manifest": "artifacts/R12_CLOSEOUT_REVIEW_MANIFEST.json",
+    "note": "External manifest authoritative; no embedded zip sha in status."
+  },
+  "review_zip_path": "artifacts/R12_CLOSEOUT_REVIEW.zip",
+  "r13_inventory": "results/r12_explainability/R13_READINESS_INVENTORY.json",
+  "grading_prep_started": false,
+  "panel_implemented": false,
+  "independent_external_approval_claimed": false,
+  "lightweight_tests": {
+    "ok": true,
+    "n_tests": 14,
+    "unk_zero_rows_absent": true
+  },
+  "external_manifest_sha256_for_operator": "f572f72bbe91f8a7ab4c6c03168a1667932c261a04dd150939f2516137fd4871"
+}

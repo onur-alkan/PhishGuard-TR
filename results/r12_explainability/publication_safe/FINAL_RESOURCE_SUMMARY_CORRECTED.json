@@ -1,0 +1,69 @@
+{
+  "start_time_local": "2026-12-16 00:22:34",
+  "completion_time_local": "2026-12-16 02:11:42",
+  "completed_at_utc": "2026-12-15T23:11:41.814843+00:00",
+  "elapsed_minutes_approx": 109,
+  "mode": "production",
+  "completed": 186,
+  "identity_reused": 30,
+  "resumed": 3,
+  "gpu_lifecycle": {
+    "events": [
+      {
+        "label": "after_berturk_normal",
+        "cuda_available": true,
+        "free_bytes": 1128369152,
+        "total_bytes": 2147221504,
+        "allocated_bytes": 451790336,
+        "reserved_bytes": 499122176,
+        "at_utc": "2026-12-15T22:08:28.252738+00:00"
+      },
+      {
+        "label": "after_berturk_heldout",
+        "cuda_available": true,
+        "free_bytes": 1107397632,
+        "total_bytes": 2147221504,
+        "allocated_bytes": 452445696,
+        "reserved_bytes": 520093696,
+        "at_utc": "2026-12-15T23:11:41.812342+00:00"
+      }
+    ]
+  },
+  "thermal_last_event_present": true,
+  "thermal_last_event_extracted_temps_c": [],
+  "max_observed_gpu_temp_c_from_available_evidence": 85.0,
+  "thermal_warning_count_from_logs": 26,
+  "thermal_pause_count_from_available_evidence": 13,
+  "thermal_resume_count_from_available_evidence": 13,
+  "emergency_stop_count_from_available_evidence": 0,
+  "oom_or_traceback_in_stderr": false,
+  "stderr_load_reports": 2,
+  "overnight_progress_stale_at": 63,
+  "overnight_progress_limitation": "OVERNIGHT_PROGRESS.json remained stale (last updated near launch at completed=63); this is a monitoring limitation, not a computation failure. Actual completion is evidenced by 186 condition files and FINAL_EVALUATION_COMPLETION_EVIDENCE.json.",
+  "pause_files": {
+    "PAUSE_STATUS_present": false,
+    "PAUSE_REQUESTED_present": false,
+    "thermal_blocked_present": false
+  },
+  "current_c_free_gib": 12.370681762695312,
+  "note": "Do not infer missing historical telemetry beyond available files/logs.",
+  "thermal_history_tail_n": 21,
+  "thermal_history_tail_warn_ge_83c": 10,
+  "thermal_history_tail_ge_85c": 3,
+  "thermal_last_sample_c": 60.0,
+  "thermal_cool_ok_regular": 12,
+  "thermal_cool_ok_ambient_plateau": 1,
+  "thermal_event_parse": {
+    "source": "results/final_evaluation_corrected_v2/overnight_execute_stdout.log",
+    "thermal_warn_events": 26,
+    "thermal_pause_events": 13,
+    "thermal_auto_resume_events": 13,
+    "thermal_cool_ok_regular": 12,
+    "thermal_cool_ok_ambient_plateau": 1,
+    "thermal_emergency_stop_events": 0,
+    "max_recorded_temperature_c": 85.0,
+    "original_logs_unaltered": true,
+    "note": "Counts parsed from overnight_execute_stdout.log event markers. PAUSE_* JSON files may be absent after successful auto-resume."
+  },
+  "correction": "Derived pause/resume counts corrected from overnight stdout markers (26 WARN / 13 PAUSE / 13 AUTO_RESUME / 12 COOL_OK / 1 AMBIENT_PLATEAU). Prior closeout incorrectly reported zero pauses because it relied on absent PAUSE_STATUS files after successful auto-resume."
+}

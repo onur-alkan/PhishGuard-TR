@@ -1,0 +1,128 @@
+{
+  "clean_macro_f1_table": [
+    {
+      "model_id": "berturk",
+      "protocol": "heldout",
+      "condition_id": "berturk|heldout|clean",
+      "accuracy": 0.9602017937219731,
+      "macro_f1": 0.9590673228528394,
+      "n": 3568,
+      "fp": 28,
+      "fn": 114,
+      "legitimate_precision": 0.9254901960784314,
+      "legitimate_recall": 0.9806094182825484,
+      "phishing_precision": 0.9862610402355251,
+      "phishing_recall": 0.9463276836158192
+    },
+    {
+      "model_id": "berturk",
+      "protocol": "normal",
+      "condition_id": "berturk|normal|clean",
+      "accuracy": 0.98541742617572,
+      "macro_f1": 0.9847902631068232,
+      "n": 2743,
+      "fp": 9,
+      "fn": 31,
+      "legitimate_precision": 0.9719202898550725,
+      "legitimate_recall": 0.9916820702402958,
+      "phishing_precision": 0.9945088468578401,
+      "phishing_recall": 0.9813365442504516
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "heldout",
+      "condition_id": "char_tfidf_linearsvc|heldout|clean",
+      "accuracy": 0.9495515695067265,
+      "macro_f1": 0.948073368681993,
+      "n": 3568,
+      "fp": 51,
+      "fn": 129,
+      "legitimate_precision": 0.9152431011826544,
+      "legitimate_recall": 0.9646814404432132,
+      "phishing_precision": 0.9750733137829912,
+      "phishing_recall": 0.9392655367231638
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "normal",
+      "condition_id": "char_tfidf_linearsvc|normal|clean",
+      "accuracy": 0.985781990521327,
+      "macro_f1": 0.9851356111306798,
+      "n": 2743,
+      "fp": 16,
+      "fn": 23,
+      "legitimate_precision": 0.9788797061524335,
+      "legitimate_recall": 0.9852125693160814,
+      "phishing_precision": 0.9903264812575574,
+      "phishing_recall": 0.9861529199277543
+    },
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "heldout",
+      "condition_id": "word_tfidf_logreg|heldout|clean",
+      "accuracy": 0.922085201793722,
+      "macro_f1": 0.9207682643631004,
+      "n": 3568,
+      "fp": 29,
+      "fn": 249,
+      "legitimate_precision": 0.8503605769230769,
+      "legitimate_recall": 0.9799168975069252,
+      "phishing_precision": 0.9847689075630253,
+      "phishing_recall": 0.882768361581921
+    },
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "normal",
+      "condition_id": "word_tfidf_logreg|normal|clean",
+      "accuracy": 0.982500911410864,
+      "macro_f1": 0.9817312975574017,
+      "n": 2743,
+      "fp": 16,
+      "fn": 32,
+      "legitimate_precision": 0.970856102003643,
+      "legitimate_recall": 0.9852125693160814,
+      "phishing_precision": 0.990273556231003,
+      "phishing_recall": 0.9807344972907887
+    }
+  ],
+  "n_final_conditions": 186,
+  "n_validation_conditions": 666,
+  "engine_version": "corrected_candidate_v2",
+  "canonical_content_fingerprint": "554b3402c20f8f02591bc01d22e20b69909496e776e70324041cf445a56641e6",
+  "public_derived_content_fingerprint": "f6bb201b9500abe7c20002fa6fd26d4c7de94876b6264d34d08c6b65cc3ebe16",
+  "registry_fingerprint": "5716fee78a9ebbf3238c8410f19cb5619f047ba52f6854e3f606785443184e99",
+  "validation_fingerprint": "61fc20f2f8e8665fdc20cae8144f3fa2e88b7f9abc0f57cb1cb298c99406abca",
+  "winners": {
+    "word_tfidf_logreg_normal": "turkish_lower",
+    "word_tfidf_logreg_heldout": "identity",
+    "char_tfidf_linearsvc_normal": "collapse_whitespace",
+    "char_tfidf_linearsvc_heldout": "identity",
+    "berturk_normal": "turkish_lower",
+    "berturk_heldout": "turkish_lower"
+  },
+  "method_ids": [
+    "turkish_diacritic_simplification",
+    "case_change",
+    "whitespace_perturbation",
+    "punctuation_perturbation",
+    "controlled_typos"
+  ],
+  "severities": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "supports": {
+    "normal": {
+      "n": 2743,
+      "legitimate": 1082,
+      "phishing": 1661
+    },
+    "heldout": {
+      "n": 3568,
+      "legitimate": 1444,
+      "phishing": 2124,
+      "sector": "Education"
+    }
+  }
+}

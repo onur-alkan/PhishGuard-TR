@@ -1,0 +1,31 @@
+{
+  "scope": "purposive_selected_16_not_population_performance",
+  "n": 16,
+  "by_model": {
+    "berturk": 8,
+    "word_tfidf_logreg": 4,
+    "char_tfidf_linearsvc": 4
+  },
+  "by_protocol": {
+    "heldout": 7,
+    "normal": 9
+  },
+  "by_true_class": {
+    "legitimate": 11,
+    "phishing": 5
+  },
+  "AI_review_status_counts": {
+    "TENTATIVE_SEMANTIC": 7,
+    "SUPPORTED_DESCRIPTIVE": 9
+  },
+  "purposive_correct": {
+    "clean": "6/16",
+    "perturbed": "5/16",
+    "normalized": "6/16"
+  },
+  "x018_disagreement_verified": true,
+  "x018_publishable_claim": "Aynı kilitli normal/clean kayıtta BERTurk phishing, Word LR legitimate tahmin etmiştir (Char SVM: legitimate). Bu, amaçlı örnek düzeyinde modeller arası uyuşmazlığın kilitli vektörlerle doğrulandığını gösterir; genel anlaşmazlık oranı değildir.",
+  "human_review_status": "PENDING",
+  "publication_review_status": "PENDING",
+  "excerpts_included": false
+}

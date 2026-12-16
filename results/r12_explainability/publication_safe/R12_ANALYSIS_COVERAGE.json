@@ -1,0 +1,83 @@
+{
+  "post_hoc_only": true,
+  "sampling_seed": 42,
+  "populations_analyzed": {
+    "clean_all_six_model_protocol": true,
+    "case_change_high_all_six": true,
+    "selected_norm_on_case_change_high_all_six": true,
+    "n_metric_consistency_checks": 18,
+    "metric_consistency_ok": true
+  },
+  "berturk_cache_coverage_aggregate": [
+    {
+      "protocol": "normal",
+      "cache_entries": 74440,
+      "expected_entries": 74440,
+      "match": true
+    },
+    {
+      "protocol": "heldout",
+      "cache_entries": 96283,
+      "expected_entries": 96283,
+      "match": true
+    }
+  ],
+  "tokenizer_population": "full_locked_test_both_protocols",
+  "classical_local_examples": 27,
+  "representative_examples": 16,
+  "strata_eligible_counts": {
+    "berturk|normal": {
+      "fp_clean": 9,
+      "fn_clean": 31,
+      "clean_correct_to_case_change_wrong": 1069,
+      "case_change_wrong_to_norm_correct": 1066,
+      "case_change_correct_to_norm_wrong": 28,
+      "persistent_wrong_clean_and_case": 9
+    },
+    "berturk|heldout": {
+      "fp_clean": 28,
+      "fn_clean": 114,
+      "clean_correct_to_case_change_wrong": 1397,
+      "case_change_wrong_to_norm_correct": 1390,
+      "case_change_correct_to_norm_wrong": 107,
+      "persistent_wrong_clean_and_case": 28
+    },
+    "word_tfidf_logreg|normal": {
+      "fp_clean": 16,
+      "fn_clean": 32,
+      "clean_correct_to_case_change_wrong": 106,
+      "case_change_wrong_to_norm_correct": 101,
+      "case_change_correct_to_norm_wrong": 26,
+      "persistent_wrong_clean_and_case": 25
+    },
+    "char_tfidf_linearsvc|normal": {
+      "fp_clean": 16,
+      "fn_clean": 23,
+      "clean_correct_to_case_change_wrong": 51,
+      "case_change_wrong_to_norm_correct": 2,
+      "case_change_correct_to_norm_wrong": 0,
+      "persistent_wrong_clean_and_case": 22
+    },
+    "word_tfidf_logreg|heldout": {
+      "fp_clean": 29,
+      "fn_clean": 249,
+      "clean_correct_to_case_change_wrong": 110,
+      "case_change_wrong_to_norm_correct": 0,
+      "case_change_correct_to_norm_wrong": 0,
+      "persistent_wrong_clean_and_case": 160
+    },
+    "char_tfidf_linearsvc|heldout": {
+      "fp_clean": 51,
+      "fn_clean": 129,
+      "clean_correct_to_case_change_wrong": 76,
+      "case_change_wrong_to_norm_correct": 0,
+      "case_change_correct_to_norm_wrong": 0,
+      "persistent_wrong_clean_and_case": 126
+    }
+  },
+  "sampled_strata_keys_omitted_from_publication": true,
+  "human_review_status": "HUMAN_REVIEW_PENDING",
+  "gpu_inference": false,
+  "shap_ig_full_occlusion": false,
+  "privacy_note": "Locked-record position indices retained only in private local coverage; not published."
+}

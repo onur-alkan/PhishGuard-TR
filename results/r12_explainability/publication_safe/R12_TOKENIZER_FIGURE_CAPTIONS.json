@@ -1,0 +1,14 @@
+{
+  "figures": [
+    {
+      "file": "figures/berturk_tokenizer_mean_tokens_before_trunc.png",
+      "caption_tr": "Şekil: BERTurk tokenizer — truncation öncesi ortalama token sayısı (temiz / case_change|high / turkish_lower). Yatay çizgi max_length=128."
+    },
+    {
+      "file": "figures/berturk_tokenizer_truncation_pct.png",
+      "caption_tr": "Şekil: 128 token sınırını aşan metinlerin yüzdesi. Payda = n_texts. UNK oranı ayrı tabloda; bu şekiller uzunluk/truncation içindir."
+    }
+  ],
+  "superseded_dual_axis": "berturk_tokenizer_case_change.png",
+  "note": "Dual-axis tokenizer figure superseded by separate mean-token and truncation plots (R12-F polish)."
+}

@@ -1,0 +1,80 @@
+{
+  "lock_id": "R6_PROTOCOL_LOCK_A",
+  "locked_at_utc": "2026-11-26T16:52:14.656998+00:00",
+  "status": "LOCKED",
+  "contents": {
+    "input_policy": "H4_SAFE",
+    "split_seed": 42,
+    "models": [
+      "word_tfidf_logreg",
+      "char_tfidf_linearsvc",
+      "berturk"
+    ],
+    "hyperparameter_search_spaces": "results/r6/r6_protocol_config.json",
+    "model_selection_rule": {
+      "primary_metric": "validation_macro_f1",
+      "tie_breakers": [
+        "phishing_class_f1",
+        "lower_complexity",
+        "smaller_C_or_lr"
+      ],
+      "independent_per_protocol": true
+    },
+    "perturbation_design": "results/r6/r6_perturbation_design.json",
+    "normalization_candidates_policy": {
+      "separate_condition": true,
+      "select_on": "validation",
+      "no_model_retrain": true,
+      "compare": [
+        "clean",
+        "perturbed",
+        "perturbed_plus_normalization"
+      ],
+      "do_not_assume_lossless_turkish_restore": true
+    },
+    "metrics": {
+      "primary": "macro_f1",
+      "support": [
+        "per_class_precision",
+        "per_class_recall",
+        "per_class_f1",
+        "confusion_matrix",
+        "support",
+        "accuracy"
+      ],
+      "positive_class": "phishing",
+      "confusion_matrix_label_order": [
+        "legitimate",
+        "phishing"
+      ],
+      "fp_definition": "legitimate_predicted_phishing",
+      "fn_definition": "phishing_predicted_legitimate",
+      "robustness_drop_unit": "percentage_points_macro_f1"
+    },
+    "error_analysis_protocol": "FP=legit->phish; FN=phish->legit; anonymized categories only; no fabricated errors",
+    "normal_split_fingerprint": "afb1572bacc07f1ab3549bc6c264baa2a23e7fdd55e1afbbb19dcce44df37249",
+    "heldout_split_fingerprint": "288b4d672a9dc8ebeda72f736d70954b351ecfacb7f782a96d045bce4a37af4e",
+    "local_manifests": [
+      "experiments/r6/local/normal_split_manifest.json",
+      "experiments/r6/local/heldout_split_manifest.json"
+    ]
+  },
+  "final_evaluation_lock_B": {
+    "status": "NOT_YET",
+    "required_before": [
+      "R10",
+      "final_test_scores"
+    ],
+    "will_include": [
+      "selected_hyperparameters",
+      "checkpoint_fingerprint",
+      "validation_selection_evidence",
+      "exact_perturbation_severities",
+      "exact_normalization_policy",
+      "final_evaluation_config"
+    ]
+  },
+  "config_sha256": "ef37bf18e270c001ffaabcfb59bb8b337ec20c17545fd5bc62ff66618ee18678",
+  "perturbation_design_sha256": "2bf94a345b2ad8cdf9765ce5a1920ea7c3b4e037b852ae87da04d3c3c1b98f70",
+  "protocol_doc": "docs/R6_PROTOCOL.md"
+}

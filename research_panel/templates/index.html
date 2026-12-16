@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PhishGuard TR — Research Edition</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <link rel="icon" href="/static/img/shield.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="topbar">
+    <button type="button" id="menu-toggle" class="secondary" aria-label="Menüyü aç">Menü</button>
+    <div class="topbrand">
+      <img src="/static/img/shield.svg" alt="" width="28" height="28" />
+      <span>PhishGuard TR</span>
+    </div>
+    <button type="button" id="theme-toggle" class="secondary" aria-label="Tema">Tema</button>
+  </div>
+  <div class="layout">
+    <aside class="sidebar" id="nav-drawer" aria-label="Ana menü">
+      <div class="brand">
+        <div class="brand-row">
+          <img src="/static/img/shield.svg" alt="" width="40" height="40" />
+          <div>
+            <h1>PhishGuard TR</h1>
+            <p>Research Edition<br />Turkish Phishing Detection &amp; Robustness Research Platform</p>
+          </div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <button type="button" data-panel="overview" class="active">Araştırma Özeti</button>
+        <button type="button" data-panel="live">Canlı Analiz</button>
+        <button type="button" data-panel="compare">Model Karşılaştırma</button>
+        <button type="button" data-panel="robust">Dayanıklılık Laboratuvarı</button>
+        <button type="button" data-panel="heldout">Held-out Sektör</button>
+        <button type="button" data-panel="norm">Normalizasyon</button>
+        <button type="button" data-panel="explain">Açıklanabilirlik</button>
+        <button type="button" data-panel="tokenizer">Tokenizer</button>
+        <button type="button" data-panel="errors">Hata Analizi</button>
+        <button type="button" data-panel="explorer">Deney Gezgini (186)</button>
+        <button type="button" data-panel="method">Yöntem</button>
+        <button type="button" data-panel="system">Sistem</button>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="banner" role="note">
+        Canlı çıktılar <strong>araştırma tahminidir</strong>; gerçek dünya güvenliği kanıtı değildir.
+        Dondurulmuş deney sonuçları ile canlı çıkarım ayrı modlardır. İnsan / yayımlama incelemesi PENDING.
+      </div>
+
+      <section id="overview" class="panel active" aria-label="Araştırma özeti"></section>
+      <section id="live" class="panel" aria-label="Canlı analiz"></section>
+      <section id="compare" class="panel" aria-label="Model karşılaştırma"></section>
+      <section id="robust" class="panel" aria-label="Dayanıklılık"></section>
+      <section id="heldout" class="panel" aria-label="Held-out"></section>
+      <section id="norm" class="panel" aria-label="Normalizasyon"></section>
+      <section id="explain" class="panel" aria-label="Açıklanabilirlik"></section>
+      <section id="tokenizer" class="panel" aria-label="Tokenizer"></section>
+      <section id="errors" class="panel" aria-label="Hata analizi"></section>
+      <section id="explorer" class="panel" aria-label="Deney gezgini"></section>
+      <section id="method" class="panel" aria-label="Yöntem"></section>
+      <section id="system" class="panel" aria-label="Sistem"></section>
+    </main>
+  </div>
+  <script src="/static/js/utils.js" defer></script>
+  <script src="/static/js/api.js" defer></script>
+  <script src="/static/js/charts.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

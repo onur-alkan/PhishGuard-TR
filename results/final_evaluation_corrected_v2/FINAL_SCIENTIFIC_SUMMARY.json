@@ -1,0 +1,291 @@
+{
+  "n_conditions": 186,
+  "clean_macro_f1_table": [
+    {
+      "model_id": "berturk",
+      "protocol": "heldout",
+      "accuracy": 0.9602017937219731,
+      "macro_f1": 0.9590673228528394,
+      "legitimate_precision": 0.9254901960784314,
+      "legitimate_recall": 0.9806094182825484,
+      "legitimate_f1": 0.9522528581035643,
+      "phishing_precision": 0.9862610402355251,
+      "phishing_recall": 0.9463276836158192,
+      "phishing_f1": 0.9658817876021144,
+      "fp": 28,
+      "fn": 114,
+      "support_legitimate": 1444,
+      "support_phishing": 2124,
+      "n": 3568
+    },
+    {
+      "model_id": "berturk",
+      "protocol": "normal",
+      "accuracy": 0.98541742617572,
+      "macro_f1": 0.9847902631068232,
+      "legitimate_precision": 0.9719202898550725,
+      "legitimate_recall": 0.9916820702402958,
+      "legitimate_f1": 0.9817017383348583,
+      "phishing_precision": 0.9945088468578401,
+      "phishing_recall": 0.9813365442504516,
+      "phishing_f1": 0.987878787878788,
+      "fp": 9,
+      "fn": 31,
+      "support_legitimate": 1082,
+      "support_phishing": 1661,
+      "n": 2743
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "heldout",
+      "accuracy": 0.9495515695067265,
+      "macro_f1": 0.948073368681993,
+      "legitimate_precision": 0.9152431011826544,
+      "legitimate_recall": 0.9646814404432132,
+      "legitimate_f1": 0.9393122049898853,
+      "phishing_precision": 0.9750733137829912,
+      "phishing_recall": 0.9392655367231638,
+      "phishing_f1": 0.9568345323741007,
+      "fp": 51,
+      "fn": 129,
+      "support_legitimate": 1444,
+      "support_phishing": 2124,
+      "n": 3568
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "normal",
+      "accuracy": 0.985781990521327,
+      "macro_f1": 0.9851356111306798,
+      "legitimate_precision": 0.9788797061524335,
+      "legitimate_recall": 0.9852125693160814,
+      "legitimate_f1": 0.9820359281437127,
+      "phishing_precision": 0.9903264812575574,
+      "phishing_recall": 0.9861529199277543,
+      "phishing_f1": 0.988235294117647,
+      "fp": 16,
+      "fn": 23,
+      "support_legitimate": 1082,
+      "support_phishing": 1661,
+      "n": 2743
+    },
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "heldout",
+      "accuracy": 0.922085201793722,
+      "macro_f1": 0.9207682643631004,
+      "legitimate_precision": 0.8503605769230769,
+      "legitimate_recall": 0.9799168975069252,
+      "legitimate_f1": 0.9105534105534104,
+      "phishing_precision": 0.9847689075630253,
+      "phishing_recall": 0.882768361581921,
+      "phishing_f1": 0.9309831181727904,
+      "fp": 29,
+      "fn": 249,
+      "support_legitimate": 1444,
+      "support_phishing": 2124,
+      "n": 3568
+    },
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "normal",
+      "accuracy": 0.982500911410864,
+      "macro_f1": 0.9817312975574017,
+      "legitimate_precision": 0.970856102003643,
+      "legitimate_recall": 0.9852125693160814,
+      "legitimate_f1": 0.9779816513761468,
+      "phishing_precision": 0.990273556231003,
+      "phishing_recall": 0.9807344972907887,
+      "phishing_f1": 0.9854809437386568,
+      "fp": 16,
+      "fn": 32,
+      "support_legitimate": 1082,
+      "support_phishing": 1661,
+      "n": 2743
+    }
+  ],
+  "mean_robustness_and_gain_table": [
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "normal",
+      "clean_macro_f1": 0.9817312975574017,
+      "mean_perturbed_macro_f1": 0.9657406109871404,
+      "mean_selected_norm_macro_f1": 0.9655139990128021,
+      "mean_robustness_drop_pp": 1.5990686570261317,
+      "mean_normalization_gain_pp": -0.022661197433837543,
+      "n_perturbed": 15,
+      "n_norm": 15
+    },
+    {
+      "model_id": "word_tfidf_logreg",
+      "protocol": "heldout",
+      "clean_macro_f1": 0.9207682643631004,
+      "mean_perturbed_macro_f1": 0.9149621013177237,
+      "mean_selected_norm_macro_f1": 0.9149621013177237,
+      "mean_robustness_drop_pp": 0.5806163045376719,
+      "mean_normalization_gain_pp": 0.0,
+      "n_perturbed": 15,
+      "n_norm": 15
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "normal",
+      "clean_macro_f1": 0.9851356111306798,
+      "mean_perturbed_macro_f1": 0.977336949292354,
+      "mean_selected_norm_macro_f1": 0.9776128243315508,
+      "mean_robustness_drop_pp": 0.7798661838325812,
+      "mean_normalization_gain_pp": 0.027587503919677864,
+      "n_perturbed": 15,
+      "n_norm": 15
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "heldout",
+      "clean_macro_f1": 0.948073368681993,
+      "mean_perturbed_macro_f1": 0.9454316841705431,
+      "mean_selected_norm_macro_f1": 0.9454316841705431,
+      "mean_robustness_drop_pp": 0.26416845114499193,
+      "mean_normalization_gain_pp": 0.0,
+      "n_perturbed": 15,
+      "n_norm": 15
+    },
+    {
+      "model_id": "berturk",
+      "protocol": "normal",
+      "clean_macro_f1": 0.9847902631068232,
+      "mean_perturbed_macro_f1": 0.9321800642422841,
+      "mean_selected_norm_macro_f1": 0.9739168203214815,
+      "mean_robustness_drop_pp": 5.261019886453903,
+      "mean_normalization_gain_pp": 4.173675607919749,
+      "n_perturbed": 15,
+      "n_norm": 15
+    },
+    {
+      "model_id": "berturk",
+      "protocol": "heldout",
+      "clean_macro_f1": 0.9590673228528394,
+      "mean_perturbed_macro_f1": 0.9121978368175409,
+      "mean_selected_norm_macro_f1": 0.9531330802719735,
+      "mean_robustness_drop_pp": 4.686948603529853,
+      "mean_normalization_gain_pp": 4.093524345443271,
+      "n_perturbed": 15,
+      "n_norm": 15
+    }
+  ],
+  "normal_vs_heldout_clean": [
+    {
+      "model_id": "word_tfidf_logreg",
+      "normal_macro_f1": 0.9817312975574017,
+      "heldout_macro_f1": 0.9207682643631004,
+      "delta_heldout_minus_normal_pp": -6.096303319430129,
+      "note": "Separately trained protocols; not isolated causal sector effect"
+    },
+    {
+      "model_id": "char_tfidf_linearsvc",
+      "normal_macro_f1": 0.9851356111306798,
+      "heldout_macro_f1": 0.948073368681993,
+      "delta_heldout_minus_normal_pp": -3.7062242448686833,
+      "note": "Separately trained protocols; not isolated causal sector effect"
+    },
+    {
+      "model_id": "berturk",
+      "normal_macro_f1": 0.9847902631068232,
+      "heldout_macro_f1": 0.9590673228528394,
+      "delta_heldout_minus_normal_pp": -2.5722940253983806,
+      "note": "Separately trained protocols; not isolated causal sector effect"
+    }
+  ],
+  "worst_cases": [
+    {
+      "kind": "lowest_perturbed_macro_f1",
+      "model_id": "berturk",
+      "protocol": "normal",
+      "method_id": "case_change",
+      "severity": "high",
+      "macro_f1": 0.381183241252302,
+      "accuracy": 0.6069996354356544,
+      "robustness_drop_pp": 60.36070218545211
+    },
+    {
+      "kind": "largest_robustness_drop_pp",
+      "model_id": "berturk",
+      "protocol": "normal",
+      "method_id": "case_change",
+      "severity": "high",
+      "macro_f1": 0.381183241252302,
+      "accuracy": 0.6069996354356544,
+      "robustness_drop_pp": 60.36070218545211
+    },
+    {
+      "kind": "lowest_normalization_gain_pp",
+      "model_id": "word_tfidf_logreg",
+      "protocol": "normal",
+      "method_id": "turkish_diacritic_simplification",
+      "severity": "high",
+      "normalization": "turkish_lower",
+      "macro_f1": 0.8417924751775068,
+      "normalization_gain_pp": -1.1271943450806732,
+      "reused_from": null
+    }
+  ],
+  "validation_vs_final_clean": [
+    {
+      "selection_key": "word_tfidf_logreg_normal",
+      "model_id": "word_tfidf_logreg",
+      "protocol": "normal",
+      "validation_macro_f1": 0.986673945087669,
+      "final_test_macro_f1": 0.9817312975574017,
+      "delta_final_minus_validation_pp": -0.4942647530267297
+    },
+    {
+      "selection_key": "word_tfidf_logreg_heldout",
+      "model_id": "word_tfidf_logreg",
+      "protocol": "heldout",
+      "validation_macro_f1": 0.982605382663886,
+      "final_test_macro_f1": 0.9207682643631004,
+      "delta_final_minus_validation_pp": -6.183711830078553
+    },
+    {
+      "selection_key": "char_tfidf_linearsvc_normal",
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "normal",
+      "validation_macro_f1": 0.9874433869516146,
+      "final_test_macro_f1": 0.9851356111306798,
+      "delta_final_minus_validation_pp": -0.23077758209347765
+    },
+    {
+      "selection_key": "char_tfidf_linearsvc_heldout",
+      "model_id": "char_tfidf_linearsvc",
+      "protocol": "heldout",
+      "validation_macro_f1": 0.9850925657569767,
+      "final_test_macro_f1": 0.948073368681993,
+      "delta_final_minus_validation_pp": -3.701919707498369
+    },
+    {
+      "selection_key": "berturk_normal",
+      "model_id": "berturk",
+      "protocol": "normal",
+      "validation_macro_f1": 0.9863253670693326,
+      "final_test_macro_f1": 0.9847902631068232,
+      "delta_final_minus_validation_pp": -0.15351039625094431
+    },
+    {
+      "selection_key": "berturk_heldout",
+      "model_id": "berturk",
+      "protocol": "heldout",
+      "validation_macro_f1": 0.9858151457110177,
+      "final_test_macro_f1": 0.9590673228528394,
+      "delta_final_minus_validation_pp": -2.674782285817834
+    }
+  ],
+  "identity_n": 30,
+  "berturk_conclusion": "TRAINED_CHECKPOINT_LOAD_ESTABLISHED",
+  "figure_paths": [
+    "results/final_evaluation_corrected_v2/figures/fig1_clean_macro_f1.png",
+    "results/final_evaluation_corrected_v2/figures/fig2_mean_drop_gain.png",
+    "results/final_evaluation_corrected_v2/figures/fig_heatmap_drop_word_tfidf_logreg_normal.png",
+    "results/final_evaluation_corrected_v2/figures/fig_heatmap_drop_berturk_normal.png",
+    "results/final_evaluation_corrected_v2/figures/fig3_clean_confusion_matrices.png",
+    "results/final_evaluation_corrected_v2/figures/fig4_normal_vs_heldout.png"
+  ]
+}
